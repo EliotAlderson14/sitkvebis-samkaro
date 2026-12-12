@@ -1,0 +1,302 @@
+.app.home {
+  width: 100%;
+  overflow: clip;
+  --foot: clamp(56px, 7svh, 84px);
+}
+.home header {
+  margin: auto;
+  width: min(89%, 1510px);
+  border-bottom-width: 1.5px;
+}
+.home .mark {
+  font-weight: 800;
+  transform: translateY(-4px);
+}
+.home .mark svg {
+  width: 0.4em;
+  height: 0.4em;
+}
+.landing {
+  min-height: calc(100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.poster {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(44px, 8svh, 125px) 0 max(31svh, 200px);
+}
+.intro,
+.play {
+  position: relative;
+  z-index: 1;
+}
+.intro h1 {
+  font: 800 min(7.62vw, 13svh, 162px)/1.35 var(--serif);
+  letter-spacing: -0.049em;
+  margin: 0 auto;
+}
+.line,
+.line > span {
+  display: inline-block;
+}
+.line + .line {
+  margin-left: 0.34em;
+}
+.line {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  vertical-align: bottom;
+}
+.intro p {
+  font-size: clamp(18px, min(1.72vw, 2.8svh), 32px);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+  max-width: 23em;
+  text-wrap: balance;
+  margin: clamp(16px, 2.3vh, 45px) auto 0;
+}
+.play {
+  margin-top: clamp(24px, 4.6svh, 60px);
+}
+.primary.hero {
+  font-size: clamp(19px, min(1.62vw, 2.62vh), 28px);
+  gap: clamp(24px, 2.5vw, 60px);
+  font-weight: 720;
+  border-radius: 6px;
+  padding: 0 clamp(25px, 2.4vw, 40px);
+  height: clamp(60px, 8svh, 86px);
+}
+.hero svg {
+  width: 1.35em;
+  height: 1.35em;
+  stroke-width: 2.25;
+}
+.drawing {
+  position: absolute;
+  inset: auto 0 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.drawing img {
+  width: 100%;
+  height: clamp(260px, 33.333vw, 53svh);
+  display: block;
+}
+.letter {
+  position: absolute;
+  display: block;
+  line-height: 1;
+  font-family: var(--serif);
+  font-weight: 750;
+  font-style: normal;
+  animation: drift 5s ease-in-out alternate infinite;
+}
+.one {
+  font-size: clamp(28px, 3.7vw, 66px);
+  left: 7%;
+  top: 0%;
+  --r: -22deg;
+}
+.two {
+  font-size: clamp(22px, 2.4vw, 48px);
+  right: 7%;
+  top: -3%;
+  color: var(--red);
+  --r: 19deg;
+  animation-delay: -2s;
+}
+.three {
+  font-size: clamp(20px, 2.6vw, 50px);
+  left: 23%;
+  top: 16%;
+  --r: 13deg;
+  animation-delay: -3.7s;
+  color: var(--red);
+}
+.four {
+  font-size: clamp(28px, 3vw, 66px);
+  right: 23%;
+  top: 16%;
+  --r: -18deg;
+  animation-delay: -1.5s;
+}
+@keyframes drift {
+  from {
+    transform: rotate(var(--r));
+  }
+  to {
+    transform: translateY(-0.17em) rotate(calc(var(--r) + 9deg));
+  }
+}
+footer {
+  min-height: var(--foot);
+  justify-content: center;
+  color: #ddd9ce;
+  background: #102522;
+  font-size: clamp(14px, 1.16vw, 20px);
+}
+footer strong {
+  font-weight: 580;
+  color: var(--paper);
+}
+@media (max-aspect-ratio: 6/5) {
+  .poster {
+    padding-top: 10svh;
+  }
+  .drawing img {
+    height: 38svh;
+  }
+  .intro h1 {
+    font-size: 8.6vw;
+  }
+  .intro p {
+    font-size: 2.3vw;
+  }
+}
+@media (max-aspect-ratio: 17/20),
+  (max-width: 740px) and (orientation: portrait) {
+  .app.home {
+    --foot: clamp(68px, 9svh, 85px);
+  }
+  .poster {
+    padding: clamp(36px, 8.4svh, 88px) 0 26svh;
+  }
+  .intro h1 {
+    font-size: min(14.6vw, 10svh);
+    line-height: 1.18;
+  }
+  .line {
+    display: block;
+  }
+  .line + .line {
+    margin-left: 0;
+  }
+  .intro p {
+    font-size: clamp(15px, min(4.2vw, 2.3svh), 24px);
+    max-width: min(22em, 92vw);
+    margin-top: 3svh;
+  }
+  .play {
+    margin-top: 4svh;
+  }
+  .primary.hero {
+    height: clamp(54px, 7.2svh, 78px);
+    padding: 0 25px;
+    font-size: clamp(17px, 2.33svh, 23px);
+    gap: 23px;
+  }
+  .drawing img {
+    height: min(31svh, 49vw);
+    width: 110%;
+    max-width: none;
+    margin-left: -5%;
+  }
+  .one {
+    left: 7%;
+    top: -19%;
+  }
+  .two {
+    top: -26%;
+    right: 8%;
+  }
+  .three {
+    top: 6%;
+  }
+  .four {
+    top: 9%;
+  }
+  footer {
+    font-size: clamp(13px, 1.75svh, 17px);
+  }
+  footer strong {
+    display: block;
+    margin-top: 3px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .one,
+  .two {
+    visibility: hidden;
+  }
+  .poster {
+    padding-top: 5svh;
+  }
+  .intro h1 {
+    font-size: 8.8svh;
+  }
+  .primary.hero {
+    height: 49px;
+  }
+  .three {
+    top: 14%;
+  }
+  .intro p {
+    margin-top: 2svh;
+    font-size: 14px;
+  }
+  .play {
+    margin-top: 3svh;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .app.home {
+    --bar: 55px;
+    --foot: 38px;
+  }
+  .home .mark {
+    font-size: 30px;
+  }
+  .round {
+    scale: 0.8;
+  }
+  .poster {
+    padding: 3vh 0 29vh;
+  }
+  .intro h1 {
+    font-size: 12vh;
+  }
+  .intro p {
+    font-size: 14px;
+    margin-top: 7px;
+  }
+  .play {
+    margin-top: 14px;
+  }
+  .primary.hero {
+    font-size: 16px;
+    height: 43px;
+  }
+  .drawing img {
+    height: 49vh;
+  }
+  footer {
+    font-size: 12px;
+  }
+  footer strong {
+    display: inline;
+  }
+  .letter {
+    font-size: 22px;
+  }
+}
+@media (max-width: 359px) {
+  footer strong {
+    font-stretch: 90%;
+  }
+  .primary.hero {
+    padding-inline: 16px;
+    gap: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    transform: rotate(var(--r));
+  }
+}
+
