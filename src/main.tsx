@@ -133,7 +133,7 @@ function Home({ s, begin }: Props & { begin: () => void }) {
       </div>
       <footer>
         <div>
-          ავტორები: <strong>ნიკა კოპალიანი და ლუკა შერგელაშვილი</strong>
+          ავტორები: <strong>ნიკა კოპალიანი, ლუკა შერგელაშვილი და ნინი ძნელაძე</strong>
         </div>
       </footer>
     </div>
